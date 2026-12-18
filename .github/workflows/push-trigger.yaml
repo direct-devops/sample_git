@@ -10,6 +10,7 @@ on:
      - hotfix*
    paths:
      - '.github/workflows/push-trigger.yaml'
+     - 'qtadmins/*'
      
 jobs:
   sample:
