@@ -1,9 +1,11 @@
 name: sample_workflow
 
 on:
-  push: 
-    branches:
-      - 'master'
+  # push: 
+  #   branches:
+  #     - 'master'
+  workflow_dispatch:
+    
 
 jobs:
   sample:
