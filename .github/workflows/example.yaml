@@ -5,8 +5,30 @@ on:
   #   branches:
   #     - 'master'
   workflow_dispatch:
-    
-
+   inputs:
+     env:
+      type: string
+      default: "dev"
+      description: 'user must pass env name dev, qa, stg'
+      required: false
+     count:
+      type: number
+      description: 'user must pass count 1-1000'
+      required: true
+     enable_data:
+       type: boolean
+       default: true
+       required: false
+       description: 'enable data steps'
+     app_name:
+       type: choice
+       options:
+         - frontend
+         - backend
+         - api
+         - functions
+       required: true
+        
 jobs:
   sample:
     runs-on: ubuntu-latest
@@ -16,3 +38,13 @@ jobs:
         
       - name: sample linux command
         run:  echo "hello this is sample workflow"
+
+      - name:  print inputs
+        if: ${{ github.event.inputs.enable_data }}
+        run: |
+          echo "env is ${{ github.event.inputs.env }}"
+          echo " count  number is equal to  ${{ github.event.inputs.count }}"
+          echo "app_name is ${{ github.event.inputs.app_name }}"
+          
+          
+          
