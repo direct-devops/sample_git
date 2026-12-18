@@ -40,7 +40,7 @@ jobs:
         run:  echo "hello this is sample workflow"
 
       - name:  print inputs
-        if: ${{ github.event.inputs.enable_data }}
+        if: ${{ github.event.inputs.enable_data == true }}
         run: |
           echo "env is ${{ github.event.inputs.env }}"
           echo " count  number is equal to  ${{ github.event.inputs.count }}"
