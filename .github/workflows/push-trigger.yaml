@@ -2,15 +2,19 @@ name: push-trigger
 
 on:
  push:
-   branches:
+   branches-ignore:
      - main
-     - master
-     - feature*
-     - bigfix*
-     - hotfix*
-   paths:
-     - '.github/workflows/push-trigger.yaml'
+   paths-ignore:
      - 'qtadmins/*'
+   # branches:
+   #   - main
+   #   - master
+   #   - feature*
+   #   - bigfix*
+   #   - hotfix*
+   # paths:
+   #   - '.github/workflows/push-trigger.yaml'
+   #   - 'qtadmins/*'
      
 jobs:
   sample:
