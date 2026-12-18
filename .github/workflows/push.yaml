@@ -1,4 +1,4 @@
-name: push
+name: push-trigger
 
 on:
  push:
@@ -9,7 +9,7 @@ on:
      - bigfix*
      - hotfix*
    paths:
-     - src/
+     - '*'
      
 jobs:
   sample:
