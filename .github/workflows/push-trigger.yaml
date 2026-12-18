@@ -17,14 +17,14 @@ on:
    # paths:
    #   - '.github/workflows/push-trigger.yaml'
    #   - 'qtadmins/*'
- pull_request:
-   branches-ignore:
-     - main
-   types:
-     - ready_for_review
-     - closed
-     - assigned
-     - opened
+ # pull_request:
+ #   branches-ignore:
+ #     - main
+ #   types:
+ #     - ready_for_review
+ #     - closed
+ #     - assigned
+ #     - opened
    
      
 jobs:
