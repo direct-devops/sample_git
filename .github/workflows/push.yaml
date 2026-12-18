@@ -10,10 +10,6 @@ on:
      - hotfix*
    paths:
      - src/
-   branches-ignore:
-     - dev
-     - qa
-     - stg
      
 jobs:
   sample:
