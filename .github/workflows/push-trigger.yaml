@@ -9,7 +9,7 @@ on:
      - bigfix*
      - hotfix*
    paths:
-     - '/.github/workflows/push.yaml'
+     - '.github/workflows/push-trigger.yaml'
      
 jobs:
   sample:
