@@ -1,6 +1,7 @@
 name: push-trigger
 
 on:
+  workflow_dispatch: 
   schedule:
     - cron: '* * * * 1-5'
  # push:
