@@ -6,30 +6,7 @@ on:
       - '*'
 
   workflow_dispatch: 
-  # schedule:
-  #   - cron: '* * * * 1-5'
- # push:
- #   branches-ignore:
- #     - main
- #   paths-ignore:
- #     - 'qtadmins/*'
-   # branches:
-   #   - main
-   #   - master
-   #   - feature*
-   #   - bigfix*
-   #   - hotfix*
-   # paths:
-   #   - '.github/workflows/push-trigger.yaml'
-   #   - 'qtadmins/*'
- # pull_request:
- #   branches-ignore:
- #     - main
- #   types:
- #     - ready_for_review
- #     - closed
- #     - assigned
- #     - opened
+
    
      
 jobs:
@@ -38,12 +15,21 @@ jobs:
     steps:
       - name: checkout repo
         uses: actions/checkout@v7
-        
+      - name: checkout different repo
+        uses: actions/checkout@v7
+        with:
+          repository: direct-devops/shell_scrpits
+          ref: dev
+          path: shell_scrpits
+          
       - name: sample linux command
-        run:  echo "build stage"
-        
+        run:  |
+          echo "build stage"
+          ls -lrt
+          
   test:
     runs-on: ubuntu-slim
+    needs: ["build"]
     steps:
       - name: checkout repo
         uses: actions/checkout@v7
