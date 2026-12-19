@@ -1,9 +1,13 @@
 name: push-trigger
 
 on:
+  push:
+    branches:
+      - '*'
+
   workflow_dispatch: 
-  schedule:
-    - cron: '* * * * 1-5'
+  # schedule:
+  #   - cron: '* * * * 1-5'
  # push:
  #   branches-ignore:
  #     - main
@@ -29,11 +33,20 @@ on:
    
      
 jobs:
-  sample:
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: checkout repo
         uses: actions/checkout@v7
         
       - name: sample linux command
-        run:  echo "hello this is sample workflow"
+        run:  echo "build stage"
+        
+  test:
+    runs-on: ubuntu-slim
+    steps:
+      - name: checkout repo
+        uses: actions/checkout@v7
+        
+      - name: sample linux command
+        run:  echo "test stage"
