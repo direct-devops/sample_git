@@ -11,7 +11,7 @@ on:
      
 jobs:
   complie-code:
-    runs-on: ubuntu-latest
+    runs-on: devops-vm
     steps:
       - name: checkout repo
         uses: actions/checkout@v7
@@ -26,69 +26,69 @@ jobs:
         run:  |
           echo "build stage"
           ls -lrt
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: checkout repo
-        uses: actions/checkout@v7
-      - name: checkout different repo
-        uses: actions/checkout@v7
-        with:
-          repository: direct-devops/shell_scrpits
-          ref: dev
-          path: shell_scrpits
+  # build:
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - name: checkout repo
+  #       uses: actions/checkout@v7
+  #     - name: checkout different repo
+  #       uses: actions/checkout@v7
+  #       with:
+  #         repository: direct-devops/shell_scrpits
+  #         ref: dev
+  #         path: shell_scrpits
           
-      - name: sample linux command
-        run:  |
-          echo "build stage"
-          ls -lrt
+  #     - name: sample linux command
+  #       run:  |
+  #         echo "build stage"
+  #         ls -lrt
           
-  test:
-    runs-on: ubuntu-slim
-    needs: ["build"]
-    steps:
-      - name: checkout repo
-        uses: actions/checkout@v7
+  # test:
+  #   runs-on: ubuntu-slim
+  #   needs: ["build"]
+  #   steps:
+  #     - name: checkout repo
+  #       uses: actions/checkout@v7
         
-      - name: sample linux command
-        run:  echo "test stage"
+  #     - name: sample linux command
+  #       run:  echo "test stage"
 
-  publish_image:
-    runs-on: ubuntu-slim
-    needs: ["build", "test"]
-    steps:
-      - name: checkout repo
-        uses: actions/checkout@v7
+  # publish_image:
+  #   runs-on: ubuntu-slim
+  #   needs: ["build", "test"]
+  #   steps:
+  #     - name: checkout repo
+  #       uses: actions/checkout@v7
         
-      - name: sample linux command
-        run:  echo "test stage"
+  #     - name: sample linux command
+  #       run:  echo "test stage"
         
-  publish_helmchart:
-    runs-on: ubuntu-slim
-    needs: ["build", "test" ]
-    steps:
-      - name: checkout repo
-        uses: actions/checkout@v7
+  # publish_helmchart:
+  #   runs-on: ubuntu-slim
+  #   needs: ["build", "test" ]
+  #   steps:
+  #     - name: checkout repo
+  #       uses: actions/checkout@v7
         
-      - name: sample linux command
-        run:  echo "test stage"
+  #     - name: sample linux command
+  #       run:  echo "test stage"
 
-  validate_helmchat:
-    runs-on: ubuntu-slim
-    needs: ["publish_helmchart"]
-    steps:
-      - name: checkout repo
-        uses: actions/checkout@v7
+  # validate_helmchat:
+  #   runs-on: ubuntu-slim
+  #   needs: ["publish_helmchart"]
+  #   steps:
+  #     - name: checkout repo
+  #       uses: actions/checkout@v7
         
-      - name: sample linux command
-        run:  echo "test stage"
+  #     - name: sample linux command
+  #       run:  echo "test stage"
 
-  deploy_helm_chart :
-    runs-on: ubuntu-slim
-    needs: ["publish_helmchart", "validate_helmchat"]
-    steps:
-      - name: checkout repo
-        uses: actions/checkout@v7
+  # deploy_helm_chart :
+  #   runs-on: ubuntu-slim
+  #   needs: ["publish_helmchart", "validate_helmchat"]
+  #   steps:
+  #     - name: checkout repo
+  #       uses: actions/checkout@v7
         
-      - name: sample linux command
-        run:  echo "test stage"
+  #     - name: sample linux command
+  #       run:  echo "test stage"
