@@ -19,7 +19,7 @@ jobs:
 
       - name: java install 
         run: |
-          apt update && apt install openjdk-${{ matrix.java_versions }}-jdk -y 
+          sudo apt update && sudo apt install openjdk-${{ matrix.java_versions }}-jdk -y 
 
 
 
