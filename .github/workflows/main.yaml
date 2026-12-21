@@ -1,0 +1,37 @@
+name: exmaple_matrix
+
+on:
+  push:
+    branches:
+      - "*"
+
+jobs:
+  firstjob:
+    strategy:
+      fail-fast: false
+      matrix:
+        java_versions: [ "17", "21"]
+        os: [ "ubuntu-22.04", "ubuntu-latest"]
+      max-parallel: 2
+    runs-on: "{{ matrix.os }}"
+    steps:
+      - name: demo
+        run: echo "my java version is ${{ matrix.java_versions }}"
+
+      - name: java install 
+        run: |
+          apt update && apt install openjdk-${{ matrix.java_versions }}-jdk -y 
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
